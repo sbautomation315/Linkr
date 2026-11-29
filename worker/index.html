@@ -1,0 +1,402 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Linkr</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%237448df%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M10%207l2-2a5%205%200%200%201%207%207l-2%202M14%2017l-2%202a5%205%200%200%201-7-7l2-2m2%205%206-6%22%2F%3E%3C%2Fsvg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5fb;color:#211834;font:16px system-ui}header{background:white;padding:18px clamp(20px,6vw,90px);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ebe6f3}header strong{font-size:23px}header strong span{color:#7949eb}main{max-width:1190px;margin:auto;padding:46px 24px;display:grid;grid-template-columns:minmax(0,1.14fr) minmax(320px,1fr);gap:36px}h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.065em;margin:0}h2{font-size:20px;margin:0 0 16px}p{line-height:1.5}section{background:white;border:1px solid #e8e1f0;border-radius:22px;padding:22px;margin:18px 0}label{display:block;font-size:14px;font-weight:650;margin:10px 0}input,select,textarea{font:inherit;width:100%;margin-top:5px;background:#f8f7fb;border:1px solid #e4ddef;color:inherit;border-radius:10px;padding:9px}textarea{resize:vertical}button{cursor:pointer;font:inherit;font-weight:650;border:0;border-radius:10px;padding:9px 13px;background:#ede7fa;color:#392563}button.primary{background:#6538d5;color:white}button:disabled{opacity:.35;cursor:default}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.row h2{margin:0}.link{border-top:1px solid #eee8f5;margin-top:16px;padding-top:6px}.controls{display:flex;gap:6px;flex-wrap:wrap}.stage{background:#eae3fb;border-radius:30px;padding:18px;align-self:start;position:sticky;top:18px;text-align:center}.stage>p{font-size:14px;font-weight:650;margin:0 0 13px}.profile{--paper:#f6efff;--ink:#291946;--card:#fff;max-width:370px;margin:auto;min-height:570px;border:8px solid #272038;border-radius:36px;padding:42px 18px 26px;background:var(--paper);color:var(--ink);box-shadow:0 14px 32px #41246628}.profile[data-theme=Night]{--paper:#211a33;--ink:#fff;--card:#3b2d55}.profile[data-theme=Citrus]{--paper:#e8f0a7;--ink:#303717;--card:#faffdb}.avatar{width:76px;height:76px;display:grid;place-items:center;border-radius:24px;background:#7448df;color:white;font-size:28px;font-weight:800;margin:auto;object-fit:cover}.profile h2{font-size:29px;margin:16px 0 2px;overflow-wrap:anywhere}.profile p{margin:8px 0 24px;overflow-wrap:anywhere}.profile a{display:block;background:var(--card);color:inherit;padding:13px;margin:10px 0;border-radius:13px;text-decoration:none;font-weight:650;overflow-wrap:anywhere}.profile a:hover{text-decoration:underline}.profile footer{margin-top:27px;font-weight:700;font-size:14px}.public main{display:block;max-width:550px;text-align:center}.public .profile{border:0;max-width:100%;min-height:420px}.public header{display:none}#status{font-size:14px;color:#543590}dialog{width:min(90vw,490px);border:0;border-radius:20px;padding:24px}dialog::backdrop{background:#21183488}@media(max-width:750px){main{grid-template-columns:1fr;padding-top:24px;gap:10px}.stage{position:static}}
+
+.template-picker{border:0;margin:18px 0 0;padding:0}
+.template-picker legend{font-size:14px;font-weight:700}
+.template-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;margin-top:8px}
+.template-option{position:relative;text-align:left;padding:8px;background:#f8f7fc;border:1px solid #e8e0f2;color:#35284b;font-size:14px}
+.template-option[aria-pressed=true]{background:#eee6ff;border-color:#7448df}
+.template-sample{display:grid;align-content:center;gap:5px;height:58px;margin-bottom:6px;padding:8px;border-radius:6px;background:#e5d9fa}
+.template-sample i{display:block;height:4px;background:#643bad;border-radius:6px}
+.template-sample i:first-child{width:18%;height:12px;justify-self:center}
+.template-option[data-template=editorial] .template-sample{border-left:5px solid #643bad}
+.template-option[data-template=editorial] i:first-child{justify-self:start;width:48%;border-radius:0}
+.template-option[data-template=grid] .template-sample{grid-template-columns:1fr 1fr}
+.template-option[data-template=grid] i:first-child{grid-column:span 2}
+.template-option[data-template=grid] i:not(:first-child){height:12px;border-radius:2px}
+.template-option[data-template=directory] .template-sample{gap:7px;background:#eae5f4}
+.template-option[data-template=directory] i{height:2px;border-radius:0}
+.template-option[data-template=directory] i:first-child{justify-self:start;width:42%;height:7px}
+.profile[data-template=editorial]{text-align:left;padding:32px 22px 24px}
+.profile[data-template=editorial] .identity{border-left:4px solid currentColor;padding-left:14px}
+.profile[data-template=editorial] .avatar{margin:0;width:92px;height:92px;border-radius:3px}
+.profile[data-template=editorial] h2{font:700 clamp(28px,4vw,38px)/1.05 Georgia,serif}
+.profile[data-template=editorial] a{border-radius:2px;border-bottom:2px solid currentColor;padding:14px}
+.profile[data-template=grid] .profile-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.profile[data-template=grid] .profile-links a{display:grid;place-items:center;min-height:78px;margin:0;border-radius:16px;padding:10px}
+.profile[data-template=grid] .avatar{border-radius:50%}
+.profile[data-template=directory]{text-align:left;padding:30px 18px 24px}
+.profile[data-template=directory] .identity{display:grid;grid-template-columns:50px minmax(0,1fr);column-gap:12px;align-items:center;margin-bottom:20px}
+.profile[data-template=directory] .avatar{width:50px;height:50px;margin:0;border-radius:50%;font-size:18px}
+.profile[data-template=directory] h2{margin:0;font-size:23px}
+.profile[data-template=directory] p{grid-column:2;margin:4px 0 0}
+.profile[data-template=directory] .profile-links{border-top:1px solid currentColor}
+.profile[data-template=directory] a{border-radius:0;margin:0;background:transparent;border-bottom:1px solid currentColor;padding:12px 4px}
+.profile[data-template=directory] a:hover{background:var(--card)}
+
+.profile .link-caption{display:block;min-width:0}
+.profile .link-caption small{display:block;font-weight:400;margin-top:3px}
+.profile .action-label{display:inline-block;background:#1b1b1d;color:white;font-size:12px;padding:5px 8px;border-radius:5px}
+.profile[data-template=stack]{--paper:#111214;--ink:white;--card:#2e3033}
+.profile[data-template=stack] .avatar{border-radius:50%;border:2px solid white;width:112px;height:112px}
+.profile[data-template=stack] a.spotify{background:#117b40}
+.profile[data-template=stack] a.apple{background:#bd1645}
+.profile[data-template=stack] a.youtube{background:#fff;color:#171717}
+.profile[data-template=bento],.profile[data-template=storefront],.profile[data-template=cover]{--paper:#131416;--ink:white;--card:#333539}
+.profile[data-template=bento] .identity{display:grid;grid-template-columns:1fr 38%;text-align:left;align-items:center;gap:8px;margin-bottom:14px}
+.profile[data-template=bento] .avatar{grid-area:1/2/3/3;width:100%;height:106px;border-radius:12px}
+.profile[data-template=bento] .identity h2,.profile[data-template=bento] .identity p{margin:0;grid-column:1}
+.profile[data-template=bento] .profile-links,.profile[data-template=storefront] .profile-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;text-align:left}
+.profile[data-template=bento] a,.profile[data-template=storefront] a{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:end;min-height:88px;margin:0}
+.profile[data-template=bento] a:first-child{grid-row:span 2}
+.profile[data-template=bento] a:nth-child(3n+1){background:#275466}
+.profile[data-template=bento] a:nth-child(3n+2){background:#732938}
+.profile .link-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.profile a:has(.link-art)::before{content:'';position:absolute;inset:0;background:linear-gradient(transparent,#000d);z-index:-1}
+.profile[data-template=cover]{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:end;min-height:570px;text-align:left;background:linear-gradient(150deg,#454054,#141416)}
+.profile[data-template=cover] .cover-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.profile[data-template=cover]:has(.cover-photo)::before{content:'';position:absolute;inset:0;background:linear-gradient(transparent 20%,#000e);z-index:-1}
+.profile[data-template=cover]:has(.cover-photo) .avatar{display:none}
+.profile[data-template=cover] h2{font-size:clamp(32px,8vw,54px);line-height:.94;text-transform:uppercase}
+.profile[data-template=cover] .profile-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:6px}
+.profile[data-template=cover] a{display:grid;place-items:center;text-align:center;background:#0007;border:1px solid #ffffffa0;margin:0;padding:9px;font-size:14px}
+.profile[data-template=editorial] .identity{border:0;padding:0}
+.profile[data-template=editorial] a{display:flex;align-items:center;gap:12px;background:transparent;border-bottom:1px solid currentColor;margin:0;font-family:Georgia,serif}
+.profile .link-number{font-weight:400}
+.profile[data-template=storefront] .identity{text-align:left}
+.profile[data-template=storefront] .avatar{display:none}
+.profile[data-template=storefront] a{min-height:126px}
+.profile[data-template=storefront] a:first-child{grid-column:1/-1;min-height:178px}
+.profile[data-template=storefront] .action-label{margin-top:7px;background:white;color:#181818}
+.profile[data-template=schedule]{--paper:#f8f7f5;--ink:#151517;--card:#fff;text-align:left}
+.profile[data-template=schedule] .identity{background:#141416;color:white;padding:12px;border-radius:12px;display:grid;grid-template-columns:52px 1fr;gap:4px 10px;align-items:center}
+.profile[data-template=schedule] .avatar{height:52px;width:52px;grid-row:span 2;border-radius:50%;font-size:18px}
+.profile[data-template=schedule] h2,.profile[data-template=schedule] p{margin:0}
+.profile[data-template=schedule] h3{font-size:14px;text-transform:uppercase;letter-spacing:.1em;margin:20px 0 8px}
+.profile[data-template=schedule] a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:6px;align-items:center;border-top:1px solid #ccc;border-radius:0;margin:0;padding:10px 0;background:transparent}
+.event-date{font-size:13px;text-transform:uppercase}
+.template-option[data-template=bento] .template-sample,.template-option[data-template=storefront] .template-sample,.template-option[data-template=cover] .template-sample{grid-template-columns:1fr 1fr}
+.template-option:is([data-template=bento],[data-template=storefront],[data-template=cover]) i:first-child{grid-column:span 2;width:100%;height:19px;border-radius:3px}
+.template-option[data-template=schedule] .template-sample{border-top:10px solid #643bad}
+.editorial-spread{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:12px;align-items:start}
+.profile[data-template=editorial] .editorial-spread .avatar{width:100%;height:auto;min-height:150px;aspect-ratio:3/4}
+.profile[data-template=editorial] .identity p{margin-bottom:12px}
+.brand-icon{width:1em;height:1em;vertical-align:-.12em;color:inherit}header .brand-icon{color:#7448df}</style>
+<header><strong><svg class="brand-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 7l2-2a5 5 0 0 1 7 7l-2 2M14 17l-2 2a5 5 0 0 1-7-7l2-2m2 5 6-6"/></svg> Linkr</strong><button class="primary" id="share">Share profile</button></header>
+<main><div id="editor"><h1>Link-in-bio studio</h1>
+<section><h2>Profile</h2><label>Display name<input id="name" maxlength="60"></label><label>Bio<textarea id="bio" maxlength="180" rows="2"></textarea></label><label>Profile photo URL<input id="photo" type="url" maxlength="500" placeholder="https://"></label><label>Upload profile photo<input id="photoFile" type="file" accept="image/*"></label><button id="removePhoto" hidden>Remove uploaded photo</button><p id="photoStatus" role="status"></p><label>Theme<select id="theme"><option>Lavender</option><option>Night</option><option>Citrus</option></select></label>
+<fieldset class="template-picker"><legend>Layout</legend><div class="template-options" id="templates"></div></fieldset></section>
+<section><div class="row"><h2>Links</h2><button class="primary" id="add">＋ Add link</button></div><div id="links"></div></section><p id="status" role="status"></p></div>
+<aside class="stage"><p id="previewLabel">Live preview</p><div class="profile" id="preview"></div></aside></main>
+<dialog id="shareDialog"><h2>Share profile</h2><p>This link captures your current profile. Copy a fresh link after making edits. Visitors need access to the Site.</p><label>Profile URL<input readonly id="shareUrl"></label><div class="controls"><button class="primary" id="copy">Copy link</button><button id="openProfile">Open profile</button><form method="dialog"><button>Close</button></form></div><p id="copyStatus" role="status"></p></dialog>
+<script>
+const get = id => document.getElementById(id);
+const initial = {name:'Alex Morgan',bio:'Photography, music, and things I’m making.',photo:'',theme:'Lavender',template:'classic',links:[{title:'Instagram',url:'https://www.instagram.com/',visible:true},{title:'YouTube',url:'https://www.youtube.com/',visible:true},{title:'Spotify',url:'https://open.spotify.com/',visible:true}]};
+const safePhoto = value => typeof value === 'string' && value.length <= 24000 &&
+  /^data:image\/(?:webp|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/.test(value);
+const validId = value => typeof value === 'string' && /^[a-f0-9-]{36}$/.test(value);
+const visitor = location.hash.startsWith('#profile=');
+let ownerKey;
+try {
+  ownerKey = localStorage.getItem('linkroom-analytics-key');
+  if (!validId(ownerKey)) {
+    ownerKey = crypto.randomUUID();
+    if (!visitor) localStorage.setItem('linkroom-analytics-key', ownerKey);
+  }
+} catch { ownerKey = crypto.randomUUID(); }
+let trackingKey;
+let counts = null;
+const templates = {
+  classic: 'Classic',
+  stack: 'Stack',
+  bento: 'Bento',
+  cover: 'Cover',
+  storefront: 'Storefront',
+  schedule: 'Schedule',
+  editorial: 'Editorial',
+  grid: 'Tile grid',
+  directory: 'Directory'
+};
+const fields = ['name','bio','photo','theme'];
+function address(raw) {
+  try {const url = new URL(raw); return ['https:','http:'].includes(url.protocol) ? url.href : ''} catch {return ''}
+}
+const linkDetails = [['art','Artwork URL',500],['date','Event date',10],['detail','Venue or subtitle',100]];
+function normalize(value) {
+  const result = {...initial};
+  for (const field of fields) if (typeof value[field] === 'string') result[field] = value[field].slice(0,500);
+  if (Object.hasOwn(templates, value.template)) result.template = value.template;
+  if (safePhoto(value.uploadedPhoto)) result.uploadedPhoto = value.uploadedPhoto;
+  if (Array.isArray(value.links)) result.links = value.links.slice(0,20).map(item => ({title:String(item?.title ?? '').slice(0,100),url:String(item?.url ?? '').slice(0,500),visible:item?.visible === true,...Object.fromEntries(linkDetails.map(([key,,max]) => [key,String(item?.[key] ?? '').slice(0,max)])),id:validId(item?.id) ? item.id : crypto.randomUUID()}));
+  return result;
+}
+let state = structuredClone(initial);
+const fragment = location.hash.slice(1);
+if (fragment.startsWith('profile=')) {
+  try {
+    const shared = JSON.parse(decodeURIComponent(fragment.slice(8)));
+    state = normalize(shared);
+    trackingKey = validId(shared.trackingKey) ? shared.trackingKey : null;
+  } catch {state = {...initial,name:'Profile unavailable',bio:'',links:[]}}
+  document.body.classList.add('public');
+  get('editor').hidden = true;
+  get('previewLabel').hidden = true;
+} else {
+  try {const saved = localStorage.getItem('linkroom-profile'); if(saved) state = normalize(JSON.parse(saved))} catch {}
+}
+state.links.forEach(link => { link.id ||= crypto.randomUUID(); });
+if (!visitor) {
+  try { localStorage.setItem('linkroom-profile', JSON.stringify(state)); } catch {}
+}
+function element(tag,value,parent) {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  parent.append(node);
+  return node;
+}
+function preview() {
+  const root = get('preview');
+  root.replaceChildren();
+  root.dataset.theme = state.theme;
+  root.dataset.template = state.template;
+  const identity = element('div', '', root);
+  identity.className = 'identity';
+  const initials = (state.name.trim().split(/\s+/).slice(0,2).map(word=>word[0]).join('') || '◈').toUpperCase();
+  const avatar = element('div',initials,identity);
+  avatar.className = 'avatar';
+  const photo = state.uploadedPhoto || address(state.photo);
+  if(photo){
+    const img = document.createElement('img');
+    img.alt = '';
+    img.className = 'avatar';
+    img.onload = () => avatar.replaceWith(img);
+    img.src = photo;
+    if (state.template === 'cover') { img.className = 'cover-photo'; img.onload = () => root.prepend(img); }
+  }
+  element('h2',state.name.trim() || 'Your name',identity);
+  if (state.bio.trim()) element('p',state.bio,identity);
+  const profileLinks = element('div', '', root);
+  profileLinks.className = 'profile-links';
+  if (state.template === 'schedule') {
+    element('h3','Upcoming events',profileLinks);
+  }
+  if (state.template === 'editorial') {
+    const spread = element('div','',root);
+    spread.className = 'editorial-spread';
+    root.insertBefore(spread, profileLinks);
+    spread.append(avatar, profileLinks);
+  }
+  let position = 0;
+  for (const link of state.links) {
+    const url = address(link.url);
+    if(!link.visible || !url || !link.title.trim()) continue;
+    const anchor = element('a','',profileLinks);
+    const mode = state.template;
+    position++;
+    const art = address(link.art);
+    if (art && ['bento','storefront'].includes(mode)) {
+      const image = element('img','',anchor);
+      image.className = 'link-art';
+      image.alt = '';
+      image.src = art;
+      image.onerror = () => image.remove();
+    }
+    if (mode === 'editorial') {
+      element('span',String(position).padStart(2,'0'),anchor).className = 'link-number';
+    }
+    if (mode === 'stack') {
+      const host = new URL(url).hostname;
+      if (/(^|\.)spotify\.com$/.test(host)) anchor.classList.add('spotify');
+      if (/(^|\.)music\.apple\.com$/.test(host)) anchor.classList.add('apple');
+      if (/(^|\.)(youtube\.com|youtu\.be)$/.test(host)) anchor.classList.add('youtube');
+    }
+    if (mode === 'schedule') {
+      const date = /^\d{4}-\d{2}-\d{2}$/.test(link.date) ? new Date(link.date + 'T12:00:00Z') : null;
+      const dateLabel = date && Number.isFinite(date.getTime())
+        ? date.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'})
+        : '';
+      element('span',dateLabel,anchor).className = 'event-date';
+    }
+    const caption = element('span','',anchor);
+    caption.className = 'link-caption';
+    element('strong',link.title,caption);
+    if (link.detail && ['schedule','storefront'].includes(mode)) element('small',link.detail,caption);
+    if (mode === 'schedule') element('span','Tickets',anchor).className = 'action-label';
+    if (mode === 'storefront') element('span',position === 1 ? 'Shop now' : 'View product',caption).className = 'action-label';
+    anchor.href=url;
+    anchor.target='_blank';
+    anchor.rel='noopener noreferrer';
+    if (visitor && trackingKey) anchor.addEventListener('click', () => {
+      const endpoint = '/api/clicks/' + trackingKey + '/' + link.id;
+      if (!navigator.sendBeacon?.(endpoint)) {
+        fetch(endpoint, {method:'POST',keepalive:true}).catch(() => {});
+      }
+    });
+  }
+  const footer = element('footer','',root);
+  footer.innerHTML = '<svg class="brand-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 7l2-2a5 5 0 0 1 7 7l-2 2M14 17l-2 2a5 5 0 0 1-7-7l2-2m2 5 6-6"/></svg> Linkr';
+}
+function save() {
+  try {localStorage.setItem('linkroom-profile',JSON.stringify(state)); get('status').textContent = 'Saved on this device.'}
+  catch {get('status').textContent = 'Device storage is unavailable. Copy a share link to keep this profile.'}
+  preview();
+}
+function renderLinks() {
+  const root = get('links');
+  root.replaceChildren();
+  get('add').disabled = state.links.length >= 20;
+  if(!state.links.length) element('p','Add a link to get started.',root);
+  state.links.forEach((link,index)=>{
+    const row = element('div','',root);
+    row.className='link';
+    for (const [key,label,max] of [['title','Link title',100],['url','Destination URL',500],...linkDetails.filter(([key]) => key === 'art' ? ['bento','storefront'].includes(state.template) : key === 'date' ? state.template === 'schedule' : ['schedule','storefront'].includes(state.template))]) {
+      const wrapper = element('label',label,row);
+      const input = element('input','',wrapper);
+      if (key === 'date') input.type = 'date';
+      if (key === 'art') input.type = 'url';
+      input.value = link[key] ?? '';
+      input.maxLength = max;
+      if (key === 'url') {input.type='url'; input.placeholder='https://'; input.setCustomValidity(link.url && !address(link.url) ? 'Enter a full HTTP or HTTPS URL.' : '')}
+      input.oninput = () => {
+        link[key]=input.value;
+        if(key==='url') input.setCustomValidity(link.url && !address(link.url) ? 'Enter a full HTTP or HTTPS URL.' : '');
+        save();
+      };
+      if(key==='url') input.onblur = () => input.reportValidity();
+    }
+    const total = counts?.[link.id] ?? 0;
+    const counter = element('p', counts ? total + (total === 1 ? ' click' : ' clicks') : 'Clicks unavailable', row);
+    counter.dataset.linkCount = link.id;
+    const actions = element('div','',row);
+    actions.className='controls';
+    const toggle = element('button',link.visible?'Hide':'Show',actions);
+    toggle.onclick = () => {link.visible=!link.visible; toggle.textContent=link.visible?'Hide':'Show'; save()};
+    for (const [label,offset] of [['Move up',-1],['Move down',1]]) {
+      const button = element('button',label,actions);
+      const target = index+offset;
+      button.disabled = target < 0 || target >= state.links.length;
+      button.onclick = () => {
+        state.links.splice(index,1);
+        state.links.splice(target,0,link);
+        save();
+        renderLinks();
+        const buttons = root.children[target].querySelectorAll('button');
+        const next = buttons[offset < 0 ? 1 : 2];
+        (next.disabled ? buttons[0] : next).focus();
+      };
+    }
+    element('button','Remove',actions).onclick = () => {state.links.splice(index,1); save(); renderLinks(); get('add').focus()};
+  });
+}
+const templatePicker = get('templates');
+for (const [id, label] of Object.entries(templates)) {
+  const button = element('button', '', templatePicker);
+  button.type = 'button';
+  button.className = 'template-option';
+  button.dataset.template = id;
+  button.setAttribute('aria-pressed', String(state.template === id));
+  const sample = element('span', '', button);
+  sample.className = 'template-sample';
+  sample.setAttribute('aria-hidden', 'true');
+  for (let index = 0; index < 3; index++) element('i', '', sample);
+  element('span', label, button);
+  button.onclick = () => {
+    state.template = id;
+    for (const option of templatePicker.children) {
+      option.setAttribute('aria-pressed', String(option === button));
+    }
+    save();
+    renderLinks();
+  };
+}
+for (const field of fields) {
+  get(field).value=state[field];
+  get(field).oninput=()=>{state[field]=get(field).value; save()};
+}
+const photoFile = get('photoFile');
+const removePhoto = get('removePhoto');
+removePhoto.hidden = !state.uploadedPhoto;
+photoFile.onchange = async () => {
+  const file = photoFile.files[0];
+  if (!file) return;
+  const status = get('photoStatus');
+  photoFile.disabled = true;
+  removePhoto.disabled = true;
+  try {
+    if (!file.type.startsWith('image/') || file.size > 20 * 1024 * 1024) {
+      throw new Error('Choose an image up to 20 MB.');
+    }
+    let bitmap;
+    try { bitmap = await createImageBitmap(file); }
+    catch { throw new Error('This image could not be opened. Try a JPG, PNG, or WebP.'); }
+    try {
+      const canvas = document.createElement('canvas');
+      const crop = Math.min(bitmap.width, bitmap.height);
+      const context = canvas.getContext('2d');
+      for (const size of [224, 160, 112]) {
+        canvas.width = canvas.height = size;
+        context.fillStyle = '#ffffff';
+        context.fillRect(0, 0, size, size);
+        context.drawImage(bitmap, (bitmap.width - crop) / 2, (bitmap.height - crop) / 2, crop, crop, 0, 0, size, size);
+        const encoded = canvas.toDataURL('image/jpeg', 0.72);
+        if (!safePhoto(encoded)) continue;
+        state.uploadedPhoto = encoded;
+        save();
+        removePhoto.hidden = false;
+        status.textContent = 'Photo added.';
+        return;
+      }
+      throw new Error('This image could not be compressed for sharing.');
+    } finally { bitmap.close(); }
+  } catch (error) { status.textContent = error.message; }
+  finally {
+    photoFile.value = '';
+    photoFile.disabled = false;
+    removePhoto.disabled = false;
+  }
+};
+removePhoto.onclick = () => {
+  delete state.uploadedPhoto;
+  removePhoto.hidden = true;
+  get('photoStatus').textContent = 'Uploaded photo removed.';
+  save();
+  photoFile.focus();
+};
+get('add').onclick = () => {
+  state.links.push({id:crypto.randomUUID(),title:'',url:'',visible:true});
+  save();
+  renderLinks();
+  get('links').lastElementChild.querySelector('input').focus();
+};
+get('share').onclick = () => {
+  const url = new URL(location.href);
+  url.hash = 'profile='+encodeURIComponent(JSON.stringify({...state,trackingKey:ownerKey,links:state.links.filter(link=>link.visible && address(link.url) && link.title.trim())}));
+  get('shareUrl').value = url.href;
+  get('copyStatus').textContent = '';
+  get('shareDialog').showModal();
+};
+get('copy').onclick = async () => {
+  try {await navigator.clipboard.writeText(get('shareUrl').value); get('copyStatus').textContent='Link copied.'}
+  catch {get('shareUrl').select(); get('copyStatus').textContent='The URL is selected. Use your keyboard to copy it.'}
+};
+get('openProfile').onclick = () => window.open(get('shareUrl').value,'_blank','noopener');
+renderLinks();
+preview();
+async function refreshCounts() {
+  try {
+    const response = await fetch('/api/clicks/' + ownerKey, {cache:'no-store'});
+    if (!response.ok) throw new Error('Analytics unavailable');
+    counts = await response.json();
+  } catch { counts = null; }
+  for (const counter of document.querySelectorAll('[data-link-count]')) {
+    const total = counts?.[counter.dataset.linkCount] ?? 0;
+    counter.textContent = counts ? total + (total === 1 ? ' click' : ' clicks') : 'Clicks unavailable';
+  }
+}
+if (!visitor) {
+  refreshCounts();
+  window.addEventListener('focus', refreshCounts);
+  setInterval(refreshCounts, 30000);
+}
+</script></html>
